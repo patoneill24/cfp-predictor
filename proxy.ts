@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { verifySession } from '@/lib/auth';
 
-const publicRoutes = ['/', '/verify'];
-const authRoutes = ['/', '/verify'];
+const publicRoutes = ['/'];
+const authRoutes = ['/'];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

@@ -5,6 +5,12 @@ import { verifySession } from '@/lib/auth';
 import { ObjectId } from 'mongodb';
 import { isStoredCbbBracket } from '@/lib/basketball-bracket-storage';
 import { Sport } from '@/app/dashboard/page';
+import {
+  CFP_CHAMPIONSHIP_TITLE,
+  CFP_QUARTERFINAL_BOWLS,
+  CFP_SEMIFINAL_BOWLS,
+  isCfpCreationOpen,
+} from '@/lib/cfp-config';
 
 // GET all predictions for the current user
 export async function GET(request: NextRequest) {
@@ -49,6 +55,17 @@ function isCfbBracketShape(bracket: unknown): bracket is Prediction['bracket'] {
   );
 }
 
+/** Bowl titles are assigned by bracket slot; scoring matches later rounds on these titles. */
+function withCfbBowlTitles(bracket: Prediction['bracket']): void {
+  bracket.quarterfinals.forEach((game, i) => {
+    game.title = CFP_QUARTERFINAL_BOWLS[i];
+  });
+  bracket.semifinals.forEach((game, i) => {
+    game.title = CFP_SEMIFINAL_BOWLS[i];
+  });
+  bracket.championship.title = CFP_CHAMPIONSHIP_TITLE;
+}
+
 // POST create a new prediction
 export async function POST(request: NextRequest) {
   try {
@@ -74,10 +91,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Prediction name is required' }, { status: 400 });
     }
 
-    if (sport === 'cfb') {
+    if (sport === 'cfb' && !isCfpCreationOpen()) {
       return NextResponse.json(
         { error: 'Playoffs have started, creating new predictions is disabled.' },
-        { status: 503 }
+        { status: 403 }
       );
     }
 
@@ -87,6 +104,8 @@ export async function POST(request: NextRequest) {
       }
     } else if (!isCfbBracketShape(bracket)) {
       return NextResponse.json({ error: 'Invalid bracket structure' }, { status: 400 });
+    } else {
+      withCfbBowlTitles(bracket);
     }
 
     const db = await getDatabase();

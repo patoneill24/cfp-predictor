@@ -1,6 +1,6 @@
 {
     "crons": [{
-      "path": "/api/cron/sync-results-basketball",
+      "path": "/api/cron/sync-results",
       "schedule": "0 8 * * *"
     }]
 }

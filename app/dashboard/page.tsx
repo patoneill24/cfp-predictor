@@ -9,6 +9,7 @@ import { NamePredictionModal } from '@/components/name-prediction-modal';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { Bracket } from '@/lib/models/prediction';
 import { useSearchParams } from 'next/navigation';
+import { isCfpCreationOpen } from '@/lib/cfp-config';
 
 export type Sport = 'cfb' | 'cbb';
 
@@ -118,6 +119,7 @@ export default function DashboardPage() {
 
   const isCfb = sport === 'cfb';
   const cfbAtMax = predictions.length >= 5;
+  const cfbCreationOpen = isCfpCreationOpen();
   const cbbAtMax = predictions.length >= 10;
 
   return (
@@ -160,13 +162,13 @@ export default function DashboardPage() {
                   <button
                     onClick={() => setNameModalOpen(true)}
                     className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    disabled={true}
+                    disabled={!cfbCreationOpen || cfbAtMax}
                   >
                     Create New Prediction
                   </button>
                 </TooltipTrigger>
                 {cfbAtMax && (
-                  <TooltipContent>You have reached the maximum of {cfbAtMax} predictions.</TooltipContent>
+                  <TooltipContent>You have reached the maximum of 5 predictions.</TooltipContent>
                 )}
               </Tooltip>
             </div>
@@ -178,7 +180,7 @@ export default function DashboardPage() {
                 <button
                   onClick={() => setNameModalOpen(true)}
                   className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                  disabled={true}
+                  disabled={!cfbCreationOpen}
                 >
                   Create Prediction
                 </button>

@@ -1,5 +1,6 @@
 import { quarterfinalTitles, semifinalTitles } from "@/app/api/cron/sync-results/route";
 import { GameResult, GameRound } from "./models/gameResult";
+import { CFP_SEASON, CFP_CHAMPIONSHIP_TITLE, CFBD_TEAM_NAME_OVERRIDES } from "./cfp-config";
 
 const CFB_API_URL = 'https://api.collegefootballdata.com';
 const CFB_API_KEY = process.env.CFB_API_KEY;
@@ -30,7 +31,7 @@ export async function fetchPlayoffGames(): Promise<CFBGame[]> {
 
     // Fetch playoff games (typically postseason)
     const response = await fetch(
-      `${CFB_API_URL}/games?year=2025&seasonType=postseason&classification=fbs`,
+      `${CFB_API_URL}/games?year=${CFP_SEASON}&seasonType=postseason&classification=fbs`,
       { headers }
     );
 
@@ -53,19 +54,14 @@ export async function fetchPlayoffGames(): Promise<CFBGame[]> {
 }
 
 export async function mapCFBGameToResult(game: CFBGame, round: GameRound): Promise<GameResult> {
+  // Normalize CFBD team names to the names used in our bracket
+  game.homeTeam = CFBD_TEAM_NAME_OVERRIDES[game.homeTeam] ?? game.homeTeam;
+  game.awayTeam = CFBD_TEAM_NAME_OVERRIDES[game.awayTeam] ?? game.awayTeam;
+
   const winner = game.completed && game.homePoints !== null && game.awayPoints !== null
     ? (game.homePoints > game.awayPoints ? game.homeTeam : game.awayTeam)
     : null;
 
-  //Edge case: College football API data lists JMU  as 'James Madison' 
-  // but on our site we use 'JMU'
-  if (game.homeTeam === 'James Madison') {
-    game.homeTeam = 'JMU';
-  }
-  if (game.awayTeam === 'James Madison') {
-    game.awayTeam = 'JMU';
-  }
-  
   // match notes to title
   if (round === 'quarterfinals'){
     quarterfinalTitles.forEach(title => {
@@ -80,7 +76,7 @@ export async function mapCFBGameToResult(game: CFBGame, round: GameRound): Promi
       }
     });
   } else if (round === 'championship'){
-    game.notes = 'National Championship';
+    game.notes = CFP_CHAMPIONSHIP_TITLE;
   }
 
   return {

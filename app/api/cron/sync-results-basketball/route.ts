@@ -3,7 +3,6 @@ import { getDatabase } from '@/lib/mongodb';
 import { BasketballGameResult, BasketballGameRound} from '@/lib/models/gameResult';
 import { Prediction } from '@/lib/models/prediction';
 import { calculateBasketballScore } from '@/lib/scoring';
-import { sendScoreUpdateEmail } from '@/lib/email';
 import { fetchBasketballPlayoffGames, mapCBBGameToResult } from '@/lib/cbbApi';
 
 export async function POST(request: NextRequest) {
@@ -72,7 +71,6 @@ export async function POST(request: NextRequest) {
       const newScore = calculateBasketballScore(prediction.bracket, allResults);
     
       if (newScore !== prediction.score) {
-        // Send email notification about score update
         try {
           await predictionsCollection.updateOne(
                 { _id: prediction._id },
@@ -83,15 +81,8 @@ export async function POST(request: NextRequest) {
                   },
                 }
               );
-          await sendScoreUpdateEmail(
-            prediction.userName,
-            prediction.name,
-            newScore,
-          );
-            // Add delay between emails to avoid Resend rate limits (2 emails/sec on free tier)
-            await new Promise(resolve => setTimeout(resolve, 600));
         } catch (error) {
-          console.error(`Error updating prediction score and sending score update email to ${prediction.userName}:`, error);
+          console.error(`Error updating prediction score for ${prediction.userName}:`, error);
         }
         scoresUpdated++;
       }

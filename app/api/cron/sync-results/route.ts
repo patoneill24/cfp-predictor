@@ -4,19 +4,11 @@ import { GameResult, GameRound } from '@/lib/models/gameResult';
 import { Prediction } from '@/lib/models/prediction';
 import { fetchPlayoffGames, mapCFBGameToResult } from '@/lib/cfbApi';
 import { calculateScore } from '@/lib/scoring';
-import { sendScoreUpdateEmail } from '@/lib/email';
+import { CFP_QUARTERFINAL_BOWLS, CFP_SEMIFINAL_BOWLS } from '@/lib/cfp-config';
 
-export const quarterfinalTitles = [
-  'Orange Bowl',
-  'Rose Bowl',
-  'Sugar Bowl',
-  'Cotton Bowl',
-];
+export const quarterfinalTitles: readonly string[] = CFP_QUARTERFINAL_BOWLS;
 
-export const semifinalTitles = [
-  'Peach Bowl',
-  'Fiesta Bowl',
-];
+export const semifinalTitles: readonly string[] = CFP_SEMIFINAL_BOWLS;
 
 export async function POST(request: NextRequest) {
   try {
@@ -33,7 +25,7 @@ export async function POST(request: NextRequest) {
     // filter for basketball predictions
     const predictionsCollection = db.collection<Prediction>('predictions');
 
-    // Fetch 2025 playoff games from CFB API
+    // Fetch this season's playoff games from CFB API
     const games = await fetchPlayoffGames();
 
     console.log(`Fetched ${games.length} playoff games from CFB API`);
@@ -88,18 +80,6 @@ export async function POST(request: NextRequest) {
       const newScore = calculateScore(prediction.bracket, allResults);
     
       if (newScore !== prediction.score) {
-        // Send email notification about score update
-        try {
-          await sendScoreUpdateEmail(
-            prediction.userName,
-            prediction.name,
-            newScore,
-          );
-            // Add delay between emails to avoid Resend rate limits (2 emails/sec on free tier)
-            await new Promise(resolve => setTimeout(resolve, 600));
-        } catch (error) {
-          console.error(`Error sending score update email to ${prediction.userName}:`, error);
-        }
         await predictionsCollection.updateOne(
           { _id: prediction._id },
           {

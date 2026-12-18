@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Trophy, RotateCcw } from "lucide-react"
 import { MatchupCard } from "./matchupCard"
+import { CFP_TEAMS } from "@/lib/cfp-config"
 
 export interface Team {
   id: string
@@ -19,20 +20,11 @@ interface Matchup {
   winner: Team | null
 }
 
-const initialTeams: Team[] = [
-  { id: "1", name: "Indiana", seed: 1 },
-  { id: "2", name: "Ohio State", seed: 2 },
-  { id: "3", name: "Georgia", seed: 3 },
-  { id: "4", name: "Texas Tech", seed: 4 },
-  { id: "5", name: "Oregon", seed: 5 },
-  { id: "6", name: "Ole Miss", seed: 6 },
-  { id: "7", name: "Texas A&M", seed: 7 },
-  { id: "8", name: "Oklahoma", seed: 8 },
-  { id: "9", name: "Alabama", seed: 9 },
-  { id: "10", name: "Miami", seed: 10 },
-  { id: "11", name: "Tulane", seed: 11 },
-  { id: "12", name: "JMU", seed: 12 },
-]
+const initialTeams: Team[] = CFP_TEAMS.map((name, i) => ({
+  id: String(i + 1),
+  name,
+  seed: i + 1,
+}))
 
 export interface BracketData {
   firstRound: Matchup[]

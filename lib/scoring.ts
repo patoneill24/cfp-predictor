@@ -1,5 +1,6 @@
 import { Bracket } from './models/prediction';
 import { BasketballGameResult, GameResult } from './models/gameResult';
+import { CFP_CHAMPIONSHIP_TITLE } from './cfp-config';
 
 export function calculateScore(bracket: Bracket, results: GameResult[]): number {
   let totalScore = 0;
@@ -58,30 +59,32 @@ export function calculateScore(bracket: Bracket, results: GameResult[]): number 
     bracket.championship.team1,
     bracket.championship.team2,
     'championship',
-    bracket.championship.title ?? 'National Championship'
+    bracket.championship.title ?? CFP_CHAMPIONSHIP_TITLE
   );
   if (championshipResult && championshipResult.completed) {
     if (championshipResult.winner === bracket.championship.prediction) {
       totalScore += 5;
 
-      if (
-        championshipResult.team1Score === bracket.championship.predictedScore.team1Score &&
-        championshipResult.team2Score === bracket.championship.predictedScore.team2Score
-      ) {
-        totalScore += 100;
-      } else {
-        if (
-          championshipResult.team1Score !== null &&
-          Math.abs(championshipResult.team1Score - bracket.championship.predictedScore.team1Score) <= 5
-        ) {
-          totalScore += 25;
-        }
+      // Compare by winner/loser rather than by slot: the API's home/away order
+      // does not necessarily match the team1/team2 order stored in the bracket.
+      const predicted = bracket.championship.predictedScore;
+      const predictedWinnerScore = Math.max(predicted.team1Score, predicted.team2Score);
+      const predictedLoserScore = Math.min(predicted.team1Score, predicted.team2Score);
+      const { team1Score, team2Score } = championshipResult;
 
-        if (
-          championshipResult.team2Score !== null &&
-          Math.abs(championshipResult.team2Score - bracket.championship.predictedScore.team2Score) <= 5
-        ) {
-          totalScore += 25;
+      if (team1Score !== null && team2Score !== null) {
+        const actualWinnerScore = Math.max(team1Score, team2Score);
+        const actualLoserScore = Math.min(team1Score, team2Score);
+
+        if (actualWinnerScore === predictedWinnerScore && actualLoserScore === predictedLoserScore) {
+          totalScore += 100;
+        } else {
+          if (Math.abs(actualWinnerScore - predictedWinnerScore) <= 5) {
+            totalScore += 25;
+          }
+          if (Math.abs(actualLoserScore - predictedLoserScore) <= 5) {
+            totalScore += 25;
+          }
         }
       }
     }
