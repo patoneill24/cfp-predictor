@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDatabase } from '@/lib/mongodb';
-import { Prediction } from '@/lib/models/prediction';
 import { verifySession } from '@/lib/auth';
+import { getLeaderboard } from '@/lib/leaderboard';
 
 export async function GET(request: NextRequest) {
   try {
@@ -11,44 +10,12 @@ export async function GET(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url);
-    const page = parseInt(searchParams.get('page') || '1');
-    const limit = parseInt(searchParams.get('limit') || '50');
-    const skip = (page - 1) * limit;
-    const sportParam = searchParams.get('sport');
-    const isCbb = sportParam === 'cbb';
+    const page = Math.max(1, parseInt(searchParams.get('page') || '1') || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '50') || 50));
+    const sport = searchParams.get('sport') === 'cbb' ? 'cbb' : 'cfb';
 
-    const db = await getDatabase();
-    const predictionsCollection = db.collection<Prediction>('predictions');
-
-    const filter = isCbb
-      ? { sport: 'cbb' as const }
-      : { sport: { $ne: 'cbb' as const } };
-
-    const predictions = await predictionsCollection
-      .find(filter)
-      .sort({ score: -1, createdAt: 1 })
-      .skip(skip)
-      .limit(limit)
-      .toArray();
-
-    const total = await predictionsCollection.countDocuments(filter);
-
-    // Add rank to each prediction
-    const leaderboard = predictions.map((pred, index) => ({
-      ...pred,
-      rank: skip + index + 1,
-      isCurrentUser: pred.userId.toString() === session.userId,
-    }));
-
-    return NextResponse.json({
-      leaderboard,
-      pagination: {
-        page,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit) === 0 ? 1 : Math.ceil(total / limit),
-      },
-    });
+    const result = await getLeaderboard({ sport, page, limit, userId: session.userId });
+    return NextResponse.json(result);
   } catch (error) {
     console.error('Get leaderboard error:', error);
     return NextResponse.json(

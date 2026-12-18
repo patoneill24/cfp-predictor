@@ -1,85 +1,59 @@
-'use client';
-
-import { useCallback, useEffect, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
-import {  ChevronLeft, ChevronRight } from 'lucide-react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
+import { verifySession } from '@/lib/auth';
+import { getLeaderboard } from '@/lib/leaderboard';
+import { cn } from '@/lib/utils';
+import { RowsPerPageSelect } from './rows-per-page-select';
 
 type Sport = 'cfb' | 'cbb';
 
-interface LeaderboardEntry {
-  _id: string;
-  userName: string;
-  name: string;
-  score: number;
-  createdAt: string;
-  rank: number;
-  isCurrentUser: boolean;
-  bracket: {
-    championship: {
-      prediction: string;
-    };
-  };
+const ALLOWED_LIMITS = [5, 10, 20];
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/New_York' });
 }
 
-export default function LeaderboardPage() {
-  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [totalPages, setTotalPages] = useState(1);
-  const searchParams = useSearchParams();
-  const page = searchParams.get('page') ? parseInt(searchParams.get('page') || '1') : 1;
-  const limit = leaderboard.length > 0 ? searchParams.get('limit') ? parseInt(searchParams.get('limit') || '5') : 5 : 5;
-  const sport: Sport = searchParams.get('sport') === 'cbb' ? 'cbb' : 'cfb';
-  const router = useRouter();
-
-  const fetchData = useCallback(async () => {
-    try {
-      const sportQuery = sport === 'cbb' ? '&sport=cbb' : '';
-      const limitQuery = limit ? `&limit=${limit}` : '';
-      const [userRes, leaderboardRes] = await Promise.all([
-        fetch('/api/auth/me'),
-        fetch(`/api/leaderboard?page=${page}${limitQuery}${sportQuery}`),
-      ]);
-
-      if (!userRes.ok) {
-        router.push('/');
-        return;
-      }
-      const userData = await userRes.json();
-      sessionStorage.setItem('userEmail', userData.user.email);
-
-      if (leaderboardRes.ok) {
-        const data = await leaderboardRes.json();
-        setLeaderboard(data.leaderboard);
-        console.log(data.pagination);
-        setTotalPages(data.pagination.totalPages);
-      }
-    } catch (error) {
-      console.error('Error fetching leaderboard:', error);
-    } finally {
-      setLoading(false);
-    }
-  }, [page, sport, router,limit]);
-
-  useEffect(() => {
-    fetchData();
-  }, [fetchData]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
-        <div className="text-xl text-gray-600 dark:text-gray-400">Loading...</div>
-      </div>
-    );
+export default async function LeaderboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const session = await verifySession();
+  if (!session) {
+    redirect('/');
   }
+
+  const params = await searchParams;
+  const sport: Sport = params.sport === 'cbb' ? 'cbb' : 'cfb';
+  const requestedLimit = parseInt(String(params.limit ?? '5'));
+  const limit = ALLOWED_LIMITS.includes(requestedLimit) ? requestedLimit : 5;
+  const page = Math.max(1, parseInt(String(params.page ?? '1')) || 1);
+
+  const { leaderboard, pagination } = await getLeaderboard({
+    sport,
+    page,
+    limit,
+    userId: session.userId,
+  });
+  const { totalPages } = pagination;
 
   const isCfb = sport === 'cfb';
 
   // get score of 1st place prediction
   const firstPlaceScore = leaderboard[0]?.score;
+
+  const pageHref = (p: number) => `/leaderboard?limit=${limit}&sport=${sport}&page=${p}`;
+  const tabClass = (active: boolean) =>
+    `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+      active
+        ? 'bg-blue-600 text-white shadow-sm'
+        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+    }`;
+  const pagerClass = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1');
+  const pagerDisabledClass = cn(pagerClass, 'pointer-events-none opacity-50');
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
@@ -87,33 +61,12 @@ export default function LeaderboardPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6 flex gap-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-1 w-fit">
-          <button
-            type="button"
-            onClick={() => {
-              router.push(`/leaderboard?sport=cfb`);
-            }}
-            className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              isCfb
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
-            }`}
-          >
+          <Link href="/leaderboard?sport=cfb" className={tabClass(isCfb)}>
             🏈 College Football
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              router.push(`/leaderboard?sport=cbb`);
-
-            }}
-            className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              !isCfb
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
-            }`}
-          >
+          </Link>
+          <Link href="/leaderboard?sport=cbb" className={tabClass(!isCfb)}>
             🏀 March Madness
-          </button>
+          </Link>
         </div>
 
         <div className="mb-8">
@@ -169,10 +122,10 @@ export default function LeaderboardPage() {
                 <div className="mt-3 space-y-1 text-sm">
                   <p className="text-gray-700 dark:text-gray-300">
                     <span className="font-medium text-gray-900 dark:text-gray-100">Champion:</span>{' '}
-                    {entry.bracket.championship.prediction}
+                    {entry.championshipPick}
                   </p>
                   <p className="text-gray-500 dark:text-gray-400">
-                    Created {new Date(entry.createdAt).toLocaleDateString()}
+                    Created {formatDate(entry.createdAt)}
                   </p>
                 </div>
                 <div className="mt-3">
@@ -257,12 +210,12 @@ export default function LeaderboardPage() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900 dark:text-gray-100">
-                        {entry.bracket.championship.prediction}
+                        {entry.championshipPick}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-500 dark:text-gray-400">
-                        {new Date(entry.createdAt).toLocaleDateString()}
+                        {formatDate(entry.createdAt)}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
@@ -285,42 +238,26 @@ export default function LeaderboardPage() {
               <span className="hidden md:inline text-sm text-muted-foreground">
                 Rows per page
               </span>
-              <Select
-                value={limit.toString()}
-                onValueChange={(value) => {
-                  router.push(`/leaderboard?limit=${value}&sport=${sport}`);
-                }}
-              >
-                <SelectTrigger size="sm" className="w-16">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="min-w-0 w-16 bg-white dark:bg-gray-900 text-black dark:text-gray-100">
-                  <SelectItem value="5">5</SelectItem>
-                  <SelectItem value="10">10</SelectItem>
-                  <SelectItem value="20">20</SelectItem>
-                </SelectContent>
-              </Select>
+              <RowsPerPageSelect limit={limit} sport={sport} />
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => router.push(`/leaderboard?limit=${limit}&sport=${sport}&page=${page - 1}`)}
-              disabled={page === 1}
-              className="gap-1"
+            <Link
+              href={pageHref(page - 1)}
+              aria-disabled={page <= 1}
+              tabIndex={page <= 1 ? -1 : undefined}
+              className={page <= 1 ? pagerDisabledClass : pagerClass}
             >
               <ChevronLeft className="size-4" />
               <span>Previous</span>
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => router.push(`/leaderboard?limit=${limit}&sport=${sport}&page=${page + 1}`)}
-              disabled={page === totalPages}
-              className="gap-1"
+            </Link>
+            <Link
+              href={pageHref(page + 1)}
+              aria-disabled={page >= totalPages}
+              tabIndex={page >= totalPages ? -1 : undefined}
+              className={page >= totalPages ? pagerDisabledClass : pagerClass}
             >
               <span>Next</span>
               <ChevronRight className="size-4" />
-            </Button>
+            </Link>
           </div>
         </div>
       </main>
