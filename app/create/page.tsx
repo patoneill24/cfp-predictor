@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { BracketPredictor, type BracketData } from '@/components/bracket';
 import { ChampionshipScoreModal } from '@/components/championship-score-modal';
 import { championshipPredictedScoresBySlot } from '@/lib/basketball-bracket-storage';
@@ -114,13 +115,16 @@ export default function CreatePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="border-b bg-white shadow-sm">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <nav className="border-b bg-white dark:bg-gray-900 shadow-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <h1 className="text-2xl font-bold text-gray-900">Create Prediction</h1>
-          <Link href="/dashboard" className="text-gray-600 hover:text-gray-900">
-            Back to Dashboard
-          </Link>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Create Prediction</h1>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link href="/dashboard" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
+              Back to Dashboard
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -146,7 +150,7 @@ export default function CreatePage() {
 
       {saving && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="rounded-lg bg-white p-6">
+          <div className="rounded-lg bg-white dark:bg-gray-900 p-6">
             <div className="text-lg font-semibold">Saving prediction...</div>
           </div>
         </div>

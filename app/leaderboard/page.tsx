@@ -70,8 +70,8 @@ export default function LeaderboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-xl text-gray-600">Loading...</div>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
+        <div className="text-xl text-gray-600 dark:text-gray-400">Loading...</div>
       </div>
     );
   }
@@ -82,11 +82,11 @@ export default function LeaderboardPage() {
   const firstPlaceScore = leaderboard[0]?.score;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <Navbar current="leaderboard"/>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-6 flex gap-1 bg-white border border-gray-200 rounded-lg p-1 w-fit">
+        <div className="mb-6 flex gap-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-1 w-fit">
           <button
             type="button"
             onClick={() => {
@@ -95,7 +95,7 @@ export default function LeaderboardPage() {
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               isCfb
                 ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
             }`}
           >
             🏈 College Football
@@ -109,7 +109,7 @@ export default function LeaderboardPage() {
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               !isCfb
                 ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
             }`}
           >
             🏀 March Madness
@@ -117,25 +117,25 @@ export default function LeaderboardPage() {
         </div>
 
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Leaderboard</h2>
-          <p className="text-gray-600 mt-1">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Leaderboard</h2>
+          <p className="text-gray-600 dark:text-gray-400 mt-1">
             {isCfb
               ? 'Top College Football Playoff predictions ranked by score'
               : 'Top March Madness bracket predictions ranked by score'}
           </p>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-          <div className="md:hidden divide-y divide-gray-200">
+        <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm overflow-hidden">
+          <div className="md:hidden divide-y divide-gray-200 dark:divide-gray-800">
             {leaderboard.length === 0 && (
-              <div className="px-4 py-6 text-center text-gray-500">
+              <div className="px-4 py-6 text-center text-gray-500 dark:text-gray-400">
                 No predictions found
               </div>
             )}
             {leaderboard.map((entry) => (
               <div
                 key={entry._id}
-                className={`p-4 ${entry.isCurrentUser ? 'bg-blue-50' : 'bg-white'}`}
+                className={`p-4 ${entry.isCurrentUser ? 'bg-blue-50 dark:bg-blue-950/40' : 'bg-white dark:bg-gray-900'}`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -143,8 +143,8 @@ export default function LeaderboardPage() {
                       <span
                         className={`text-sm font-medium ${
                           entry.rank <= 3
-                            ? 'text-blue-600 font-bold'
-                            : 'text-gray-900'
+                            ? 'text-blue-600 dark:text-blue-400 font-bold'
+                            : 'text-gray-900 dark:text-gray-100'
                         }`}
                       >
                         #{entry.rank}
@@ -153,32 +153,32 @@ export default function LeaderboardPage() {
                         <span className="ml-2 text-yellow-500">🏆</span>
                       )}
                     </div>
-                    <div className="mt-1 text-base font-medium text-gray-900">
+                    <div className="mt-1 text-base font-medium text-gray-900 dark:text-gray-100">
                       {entry.name}
                       {entry.isCurrentUser && (
-                        <span className="ml-2 text-xs text-blue-600 font-medium">
+                        <span className="ml-2 text-xs text-blue-600 dark:text-blue-400 font-medium">
                           (You)
                         </span>
                       )}
                     </div>
                   </div>
-                  <div className="text-sm font-semibold text-gray-900">
+                  <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                     {entry.score} pts
                   </div>
                 </div>
                 <div className="mt-3 space-y-1 text-sm">
-                  <p className="text-gray-700">
-                    <span className="font-medium text-gray-900">Champion:</span>{' '}
+                  <p className="text-gray-700 dark:text-gray-300">
+                    <span className="font-medium text-gray-900 dark:text-gray-100">Champion:</span>{' '}
                     {entry.bracket.championship.prediction}
                   </p>
-                  <p className="text-gray-500">
+                  <p className="text-gray-500 dark:text-gray-400">
                     Created {new Date(entry.createdAt).toLocaleDateString()}
                   </p>
                 </div>
                 <div className="mt-3">
                   <Link
                     href={`/prediction/${entry._id}?sport=${sport}`}
-                    className="text-blue-600 hover:text-blue-900 text-sm font-medium"
+                    className="text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-200 text-sm font-medium"
                   >
                     View
                   </Link>
@@ -188,33 +188,33 @@ export default function LeaderboardPage() {
           </div>
 
           <div className="hidden md:block overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
+              <thead className="bg-gray-50 dark:bg-gray-800/60">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Rank
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Prediction Name
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Score
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Championship Pick
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Date Created
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-800">
                 {leaderboard.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-6 py-4 text-center text-gray-500">
+                    <td colSpan={6} className="px-6 py-4 text-center text-gray-500 dark:text-gray-400">
                       No predictions found
                     </td>
                   </tr>
@@ -222,15 +222,15 @@ export default function LeaderboardPage() {
                 {leaderboard.map((entry) => (
                   <tr
                     key={entry._id}
-                    className={entry.isCurrentUser ? 'bg-blue-50' : ''}
+                    className={entry.isCurrentUser ? 'bg-blue-50 dark:bg-blue-950/40' : ''}
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <span
                           className={`text-sm font-medium ${
                             entry.rank <= 3
-                              ? 'text-blue-600 font-bold'
-                              : 'text-gray-900'
+                              ? 'text-blue-600 dark:text-blue-400 font-bold'
+                              : 'text-gray-900 dark:text-gray-100'
                           }`}
                         >
                           #{entry.rank}
@@ -241,34 +241,34 @@ export default function LeaderboardPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">
+                      <div className="text-sm text-gray-900 dark:text-gray-100">
                         {entry.name}
                         {entry.isCurrentUser && (
-                          <span className="ml-2 text-xs text-blue-600 font-medium">
+                          <span className="ml-2 text-xs text-blue-600 dark:text-blue-400 font-medium">
                             (You)
                           </span>
                         )}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-semibold text-gray-900">
+                      <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                         {entry.score} pts
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">
+                      <div className="text-sm text-gray-900 dark:text-gray-100">
                         {entry.bracket.championship.prediction}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-gray-500 dark:text-gray-400">
                         {new Date(entry.createdAt).toLocaleDateString()}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                       <Link
                         href={`/prediction/${entry._id}?sport=${sport}`}
-                        className="text-blue-600 hover:text-blue-900"
+                        className="text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-200"
                       >
                         View
                       </Link>
@@ -294,7 +294,7 @@ export default function LeaderboardPage() {
                 <SelectTrigger size="sm" className="w-16">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="min-w-0 w-16 bg-white text-black">
+                <SelectContent className="min-w-0 w-16 bg-white dark:bg-gray-900 text-black dark:text-gray-100">
                   <SelectItem value="5">5</SelectItem>
                   <SelectItem value="10">10</SelectItem>
                   <SelectItem value="20">20</SelectItem>

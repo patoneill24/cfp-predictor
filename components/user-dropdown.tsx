@@ -30,15 +30,15 @@ export function UserDropdown({ email, avatarUrl, handleLogout }: UserDropdownPro
           <AvatarFallback>{getInitials(email)}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64 p-2 bg-white shadow-lg border border-gray-200">
+      <DropdownMenuContent align="end" className="w-64 p-2 bg-white dark:bg-gray-900 shadow-lg border border-gray-200 dark:border-gray-800">
         <div className="px-3 py-2.5 mb-1">
-          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Account</p>
-          <p className="text-sm text-gray-900 font-medium truncate">{email}</p>
+          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Account</p>
+          <p className="text-sm text-gray-900 dark:text-gray-100 font-medium truncate">{email}</p>
         </div>
-        <div className="h-px bg-gray-200 my-1" />
+        <div className="h-px bg-gray-200 dark:bg-gray-700 my-1" />
         <DropdownMenuItem
           onClick={handleLogout}
-          className="cursor-pointer text-red-600 hover:bg-red-50 hover:text-red-700 focus:bg-red-50 focus:text-red-700 rounded-md mx-1 px-3 py-2 transition-colors"
+          className="cursor-pointer text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 dark:hover:text-red-300 focus:bg-red-50 focus:text-red-700 rounded-md mx-1 px-3 py-2 transition-colors"
         >
           <LogOut className="mr-2.5 h-4 w-4" />
           <span className="font-medium">Log out</span>

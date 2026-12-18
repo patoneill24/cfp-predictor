@@ -111,8 +111,8 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-xl text-gray-600">Loading...</div>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
+        <div className="text-xl text-gray-600 dark:text-gray-400">Loading...</div>
       </div>
     );
   }
@@ -123,17 +123,17 @@ export default function DashboardPage() {
   const cbbAtMax = predictions.length >= 10;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <Navbar current="dashboard" />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Sport selector */}
-        <div className="mb-6 flex gap-1 bg-white border border-gray-200 rounded-lg p-1 w-fit">
+        <div className="mb-6 flex gap-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-1 w-fit">
           <button
             onClick={() => router.push('/dashboard?sport=cfb')}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               isCfb
                 ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
             }`}
           >
             🏈 College Football
@@ -143,7 +143,7 @@ export default function DashboardPage() {
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               !isCfb
                 ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
             }`}
           >
             🏀 March Madness
@@ -154,8 +154,8 @@ export default function DashboardPage() {
           <>
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900">My Predictions</h2>
-                <p className="text-gray-600 mt-1">College Football Playoff bracket predictions</p>
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">My Predictions</h2>
+                <p className="text-gray-600 dark:text-gray-400 mt-1">College Football Playoff bracket predictions</p>
               </div>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -174,9 +174,9 @@ export default function DashboardPage() {
             </div>
 
             {predictions.length === 0 ? (
-              <div className="bg-white rounded-lg shadow-sm p-12 text-center">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">No predictions yet</h3>
-                <p className="text-gray-600 mb-6">Create your first bracket prediction to get started!</p>
+              <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm p-12 text-center">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">No predictions yet</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-6">Create your first bracket prediction to get started!</p>
                 <button
                   onClick={() => setNameModalOpen(true)}
                   className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
@@ -190,24 +190,24 @@ export default function DashboardPage() {
                 {predictions.map((prediction) => (
                   <div
                     key={prediction._id}
-                    className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow p-6"
+                    className="bg-white dark:bg-gray-900 rounded-lg shadow-sm hover:shadow-md transition-shadow p-6"
                   >
                     <div className="flex justify-between items-start mb-4">
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-900">{prediction.name}</h3>
-                        <p className="text-sm text-gray-500">
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{prediction.name}</h3>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
                           {new Date(prediction.createdAt).toLocaleDateString()}
                         </p>
                       </div>
                       <div className="text-right">
-                        <div className="text-2xl font-bold text-blue-600">{prediction.score}</div>
-                        <div className="text-xs text-gray-500">points</div>
+                        <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{prediction.score}</div>
+                        <div className="text-xs text-gray-500 dark:text-gray-400">points</div>
                       </div>
                     </div>
 
-                    <div className="mb-4 p-3 bg-gray-50 rounded-lg">
-                      <div className="text-xs text-gray-500 mb-1">Championship Pick:</div>
-                      <div className="font-semibold text-gray-900">
+                    <div className="mb-4 p-3 bg-gray-50 dark:bg-gray-800/60 rounded-lg">
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Championship Pick:</div>
+                      <div className="font-semibold text-gray-900 dark:text-gray-100">
                         {prediction.bracket.championship.prediction}
                       </div>
                     </div>
@@ -215,13 +215,13 @@ export default function DashboardPage() {
                     <div className="flex gap-2">
                       <Link
                         href={`/prediction/${prediction._id}?sport=${sport}`}
-                        className="flex-1 text-center bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors font-medium text-sm"
+                        className="flex-1 text-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors font-medium text-sm"
                       >
                         View Details
                       </Link>
                       <button
                         onClick={() => handleDeleteClick(prediction._id, prediction.name)}
-                        className="px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium text-sm"
+                        className="px-4 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors font-medium text-sm"
                       >
                         Delete
                       </button>
@@ -235,8 +235,8 @@ export default function DashboardPage() {
           <>
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900">My Predictions</h2>
-                <p className="text-gray-600 mt-1">March Madness Sweet 16 bracket predictions</p>
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">My Predictions</h2>
+                <p className="text-gray-600 dark:text-gray-400 mt-1">March Madness Sweet 16 bracket predictions</p>
               </div>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -254,9 +254,9 @@ export default function DashboardPage() {
             </div>
 
             {predictions.length === 0 ? (
-              <div className="bg-white rounded-lg shadow-sm p-12 text-center">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">No brackets yet</h3>
-                <p className="text-gray-600 mb-6">
+              <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm p-12 text-center">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">No brackets yet</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-6">
                   Name your bracket, then fill out the Sweet 16 through the championship.
                 </p>
                 <button
@@ -273,24 +273,24 @@ export default function DashboardPage() {
                 {predictions.map((prediction) => (
                   <div
                     key={prediction._id}
-                    className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow p-6"
+                    className="bg-white dark:bg-gray-900 rounded-lg shadow-sm hover:shadow-md transition-shadow p-6"
                   >
                     <div className="flex justify-between items-start mb-4">
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-900">{prediction.name}</h3>
-                        <p className="text-sm text-gray-500">
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{prediction.name}</h3>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
                           {new Date(prediction.createdAt).toLocaleDateString()}
                         </p>
                       </div>
                       <div className="text-right">
-                        <div className="text-2xl font-bold text-blue-600">{prediction.score}</div>
-                        <div className="text-xs text-gray-500">points</div>
+                        <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{prediction.score}</div>
+                        <div className="text-xs text-gray-500 dark:text-gray-400">points</div>
                       </div>
                     </div>
 
-                    <div className="mb-4 p-3 bg-gray-50 rounded-lg">
-                      <div className="text-xs text-gray-500 mb-1">Championship Pick:</div>
-                      <div className="font-semibold text-gray-900">
+                    <div className="mb-4 p-3 bg-gray-50 dark:bg-gray-800/60 rounded-lg">
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Championship Pick:</div>
+                      <div className="font-semibold text-gray-900 dark:text-gray-100">
                         {prediction.bracket.championship.prediction}
                       </div>
                     </div>
@@ -298,13 +298,13 @@ export default function DashboardPage() {
                     <div className="flex gap-2">
                       <Link
                         href={`/prediction/${prediction._id}?sport=${sport}`}
-                        className="flex-1 text-center bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors font-medium text-sm"
+                        className="flex-1 text-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors font-medium text-sm"
                       >
                         View Details
                       </Link>
                       <button
                         onClick={() => handleDeleteClick(prediction._id, prediction.name)}
-                        className="px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium text-sm"
+                        className="px-4 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors font-medium text-sm"
                       >
                         Delete
                       </button>

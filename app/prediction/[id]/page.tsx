@@ -106,8 +106,8 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-xl text-gray-600">Loading...</div>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
+        <div className="text-xl text-gray-600 dark:text-gray-400">Loading...</div>
       </div>
     );
   }
@@ -165,20 +165,20 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
 
   if (sport === 'cbb') {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
         <Navbar current="Prediction Details" />
 
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mb-6 rounded-lg bg-white p-6 shadow-sm">
+          <div className="mb-6 rounded-lg bg-white dark:bg-gray-900 p-6 shadow-sm">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">{prediction.name}</h2>
-                <p className="mt-1 text-gray-500">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{prediction.name}</h2>
+                <p className="mt-1 text-gray-500 dark:text-gray-400">
                   March Madness · Created {new Date(prediction.createdAt).toLocaleDateString()}
                 </p>
                 {(prediction.bracket.championship.predictedScore.team1Score !== 0 ||
                   prediction.bracket.championship.predictedScore.team2Score !== 0) && (
-                  <p className="mt-2 text-sm text-gray-700">
+                  <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">
                     Predicted final: {prediction.bracket.championship.team1}{' '}
                     {prediction.bracket.championship.predictedScore.team1Score} –{' '}
                     {prediction.bracket.championship.predictedScore.team2Score}{' '}
@@ -187,26 +187,26 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                 )}
               </div>
               <div className="text-left sm:text-right">
-                <div className="text-3xl font-bold text-blue-600">{prediction.score}</div>
-                <div className="text-sm text-gray-500">points</div>
+                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">{prediction.score}</div>
+                <div className="text-sm text-gray-500 dark:text-gray-400">points</div>
               </div>
             </div>
           </div>
 
-          <div className="mb-6 rounded-lg bg-white p-6 shadow-sm">
-            <h3 className="mb-4 text-lg font-semibold text-gray-900">Results</h3>
+          <div className="mb-6 rounded-lg bg-white dark:bg-gray-900 p-6 shadow-sm">
+            <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-gray-100">Results</h3>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <h4 className="mb-3 text-lg font-semibold text-gray-900">Sweet 16</h4>
+                <h4 className="mb-3 text-lg font-semibold text-gray-900 dark:text-gray-100">Sweet 16</h4>
                 <div className="space-y-2">
                   {prediction.bracket.firstRound.map((game, index) => (
                     <div
                       key={game.gameId}
-                      className={`rounded-lg bg-gray-50 p-3 ${getOutlineClass('Sweet 16', game.team1, game.team2, game.prediction, game.title)}`}
+                      className={`rounded-lg bg-gray-50 dark:bg-gray-800/60 p-3 ${getOutlineClass('Sweet 16', game.team1, game.team2, game.prediction, game.title)}`}
                     >
-                      <div className="mb-1 text-xs text-gray-500">Game {index + 1}</div>
+                      <div className="mb-1 text-xs text-gray-500 dark:text-gray-400">Game {index + 1}</div>
                       <div className="flex items-center justify-between">
-                        <div className="text-sm text-gray-700">
+                        <div className="text-sm text-gray-700 dark:text-gray-300">
                           {game.team1} vs {game.team2}
                         </div>
                         <div>
@@ -217,11 +217,11 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                             'Incorrect' ? (
                             <X size={24} className="text-red-500" />
                           ) : (
-                            <span className="text-gray-500">Not Played Yet</span>
+                            <span className="text-gray-500 dark:text-gray-400">Not Played Yet</span>
                           )}
                         </div>
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-gray-900">
+                      <div className="mt-1 text-sm font-semibold text-gray-900 dark:text-gray-100">
                         Winner: {game.prediction}
                       </div>
                     </div>
@@ -230,12 +230,12 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
               </div>
 
               <div>
-                <h4 className="mb-3 text-lg font-semibold text-gray-900">Elite Eight</h4>
+                <h4 className="mb-3 text-lg font-semibold text-gray-900 dark:text-gray-100">Elite Eight</h4>
                 <div className="space-y-2">
                   {prediction.bracket.quarterfinals.map((game, index) => (
                     <div
                       key={game.gameId}
-                      className={`rounded-lg bg-gray-50 p-3 ${getOutlineClass(
+                      className={`rounded-lg bg-gray-50 dark:bg-gray-800/60 p-3 ${getOutlineClass(
                         'Elite Eight',
                         game.team1,
                         game.team2,
@@ -243,9 +243,9 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                         game.title
                       )}`}
                     >
-                      <div className="mb-1 text-xs text-gray-500">Game {index + 1}</div>
+                      <div className="mb-1 text-xs text-gray-500 dark:text-gray-400">Game {index + 1}</div>
                       <div className="flex items-center justify-between">
-                        <div className="text-sm text-gray-700">
+                        <div className="text-sm text-gray-700 dark:text-gray-300">
                           {game.team1} vs {game.team2}
                         </div>
                         <div>
@@ -266,11 +266,11 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                             ) === 'Incorrect' ? (
                             <X size={24} className="text-red-500" />
                           ) : (
-                            <span className="text-gray-500">Not Played Yet</span>
+                            <span className="text-gray-500 dark:text-gray-400">Not Played Yet</span>
                           )}
                         </div>
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-gray-900">
+                      <div className="mt-1 text-sm font-semibold text-gray-900 dark:text-gray-100">
                         Winner: {game.prediction}
                       </div>
                     </div>
@@ -279,12 +279,12 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
               </div>
 
               <div>
-                <h4 className="mb-3 text-lg font-semibold text-gray-900">Final Four</h4>
+                <h4 className="mb-3 text-lg font-semibold text-gray-900 dark:text-gray-100">Final Four</h4>
                 <div className="space-y-2">
                   {prediction.bracket.semifinals.map((game, index) => (
                     <div
                       key={game.gameId}
-                      className={`rounded-lg bg-gray-50 p-3 ${getOutlineClass(
+                      className={`rounded-lg bg-gray-50 dark:bg-gray-800/60 p-3 ${getOutlineClass(
                         'Final Four',
                         game.team1,
                         game.team2,
@@ -292,9 +292,9 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                         game.title
                       )}`}
                     >
-                      <div className="mb-1 text-xs text-gray-500">Game {index + 1}</div>
+                      <div className="mb-1 text-xs text-gray-500 dark:text-gray-400">Game {index + 1}</div>
                       <div className="flex items-center justify-between">
-                        <div className="text-sm text-gray-700">
+                        <div className="text-sm text-gray-700 dark:text-gray-300">
                           {game.team1} vs {game.team2}
                         </div>
                         <div>
@@ -315,11 +315,11 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                             ) === 'Incorrect' ? (
                             <X size={24} className="text-red-500" />
                           ) : (
-                            <span className="text-gray-500">Not Played Yet</span>
+                            <span className="text-gray-500 dark:text-gray-400">Not Played Yet</span>
                           )}
                         </div>
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-gray-900">
+                      <div className="mt-1 text-sm font-semibold text-gray-900 dark:text-gray-100">
                         Winner: {game.prediction}
                       </div>
                     </div>
@@ -328,9 +328,9 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
               </div>
 
               <div>
-                <h4 className="mb-3 text-lg font-semibold text-gray-900">Championship</h4>
+                <h4 className="mb-3 text-lg font-semibold text-gray-900 dark:text-gray-100">Championship</h4>
                 <div
-                  className={`h-48 rounded-lg border-2 border-blue-200 bg-blue-50 p-4 ${getOutlineClass(
+                  className={`h-48 rounded-lg border-2 border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/40 p-4 ${getOutlineClass(
                     'Championship',
                     prediction.bracket.championship.team1,
                     prediction.bracket.championship.team2,
@@ -339,7 +339,7 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                   )}`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className="mb-2 text-sm text-gray-700">
+                    <div className="mb-2 text-sm text-gray-700 dark:text-gray-300">
                       {prediction.bracket.championship.team1} vs {prediction.bracket.championship.team2}
                     </div>
                     <div>
@@ -360,21 +360,21 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                         ) === 'Incorrect' ? (
                         <X size={24} className="text-red-500" />
                       ) : (
-                        <span className="text-gray-500">Not Played Yet</span>
+                        <span className="text-gray-500 dark:text-gray-400">Not Played Yet</span>
                       )}
                     </div>
                   </div>
-                  <div className="mb-3 text-lg font-bold text-gray-900">
+                  <div className="mb-3 text-lg font-bold text-gray-900 dark:text-gray-100">
                     Winner: {prediction.bracket.championship.prediction}
                   </div>
-                  <div className="flex justify-between border-t border-blue-200 pt-3">
+                  <div className="flex justify-between border-t border-blue-200 dark:border-blue-900 pt-3">
                     <div>
-                      <div className="mb-2 text-xs text-gray-600">Predicted final score</div>
-                      <div className="text-sm font-semibold text-gray-900">
+                      <div className="mb-2 text-xs text-gray-600 dark:text-gray-400">Predicted final score</div>
+                      <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                         {prediction.bracket.championship.prediction}:{' '}
                         {prediction.bracket.championship.predictedScore.team1Score}
                       </div>
-                      <div className="text-sm font-semibold text-gray-900">
+                      <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                         {prediction.bracket.championship.team2 === prediction.bracket.championship.prediction
                           ? prediction.bracket.championship.team1
                           : prediction.bracket.championship.team2}
@@ -382,8 +382,8 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                       </div>
                     </div>
                     <div>
-                      <div className="mb-2 text-xs text-gray-600">Actual final score</div>
-                      <div className="text-sm font-semibold text-gray-900">
+                      <div className="mb-2 text-xs text-gray-600 dark:text-gray-400">Actual final score</div>
+                      <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                         {(() => {
                           const result = findStoredResult(
                             'Championship',
@@ -410,7 +410,7 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-lg bg-white shadow-sm">
+          <div className="overflow-hidden rounded-lg bg-white dark:bg-gray-900 shadow-sm">
             <BasketballBracket
               key={prediction._id}
               readOnly
@@ -424,44 +424,44 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <Navbar current='Prediction Details' />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+        <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm p-6 mb-6">
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                 {prediction.name}
               </h2>
-              <p className="text-gray-500 mt-1">
+              <p className="text-gray-500 dark:text-gray-400 mt-1">
                 Created {new Date(prediction.createdAt).toLocaleDateString()}
               </p>
             </div>
             <div className="text-right">
-              <div className="text-3xl font-bold text-blue-600">
+              <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
                 {prediction.score}
               </div>
-              <div className="text-sm text-gray-500">points</div>
+              <div className="text-sm text-gray-500 dark:text-gray-400">points</div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                 First Round
               </h3>
               <div className="space-y-2">
                 {prediction.bracket.firstRound.map((game, index) => (
                   <div
                     key={game.gameId}
-                    className={`p-3 bg-gray-50 rounded-lg ${getOutlineClass('firstRound', game.team1, game.team2, game.prediction)}`}
+                    className={`p-3 bg-gray-50 dark:bg-gray-800/60 rounded-lg ${getOutlineClass('firstRound', game.team1, game.team2, game.prediction)}`}
                   >
-                    <div className="text-xs text-gray-500 mb-1">
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
                       Game {index + 1}
                     </div>
                     <div className='flex items-center justify-between'>
-                      <div className="text-sm text-gray-700">
+                      <div className="text-sm text-gray-700 dark:text-gray-300">
                         {game.team1} vs {game.team2}
                       </div>
                       <div>
@@ -470,11 +470,11 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                         ) : getPickStatus('firstRound', game.team1, game.team2, game.prediction) === 'Incorrect' ? (
                           <X size={24} className="text-red-500" />
                         ) : (
-                          <span className="text-gray-500">Not Played Yet</span>
+                          <span className="text-gray-500 dark:text-gray-400">Not Played Yet</span>
                         )}
                       </div>
                     </div>
-                    <div className="text-sm font-semibold mt-1 text-gray-900">
+                    <div className="text-sm font-semibold mt-1 text-gray-900 dark:text-gray-100">
                       Winner: {game.prediction}
                     </div>
                   </div>
@@ -483,20 +483,20 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                 Quarterfinals
               </h3>
               <div className="space-y-2">
                 {prediction.bracket.quarterfinals.map((game, index) => (
                   <div
                     key={game.gameId}
-                    className={`p-3 bg-gray-50 rounded-lg ${getOutlineClass('quarterfinals', game.team1, game.team2, game.prediction, game.title)}`}
+                    className={`p-3 bg-gray-50 dark:bg-gray-800/60 rounded-lg ${getOutlineClass('quarterfinals', game.team1, game.team2, game.prediction, game.title)}`}
                   >
-                    <div className="text-xs text-gray-500 mb-1">
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
                       Game {index + 1}
                     </div>
                     <div className='flex items-center justify-between'>
-                      <div className="text-sm text-gray-700">
+                      <div className="text-sm text-gray-700 dark:text-gray-300">
                         {game.team1} vs {game.team2}
                       </div>
                       <div>
@@ -505,11 +505,11 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                         ) : getPickStatus('quarterfinals', game.team1, game.team2, game.prediction, game.title) === 'Incorrect' ? (
                           <X size={24} className="text-red-500" />
                         ) : (
-                          <span className="text-gray-500">Not Played Yet</span>
+                          <span className="text-gray-500 dark:text-gray-400">Not Played Yet</span>
                         )}
                       </div>
                     </div>
-                    <div className="text-sm font-semibold text-gray-900 mt-1">
+                    <div className="text-sm font-semibold text-gray-900 dark:text-gray-100 mt-1">
                       Winner: {game.prediction}
                     </div>
                   </div>
@@ -518,20 +518,20 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                 Semifinals
               </h3>
               <div className="space-y-2">
                 {prediction.bracket.semifinals.map((game, index) => (
                   <div
                     key={game.gameId}
-                    className={`p-3 bg-gray-50 rounded-lg ${getOutlineClass('semifinals', game.team1, game.team2, game.prediction, game.title)}`}
+                    className={`p-3 bg-gray-50 dark:bg-gray-800/60 rounded-lg ${getOutlineClass('semifinals', game.team1, game.team2, game.prediction, game.title)}`}
                   >
-                    <div className="text-xs text-gray-500 mb-1">
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
                       Game {index + 1}
                     </div>
                     <div className='flex items-center justify-between'>
-                      <div className="text-sm text-gray-700">
+                      <div className="text-sm text-gray-700 dark:text-gray-300">
                         {game.team1} vs {game.team2}
                       </div>
                       <div>
@@ -540,11 +540,11 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                         ) : getPickStatus('semifinals', game.team1, game.team2, game.prediction, game.title) === 'Incorrect' ? (
                           <X size={24} className="text-red-500" />
                         ) : (
-                          <span className="text-gray-500">Not Played Yet</span>
+                          <span className="text-gray-500 dark:text-gray-400">Not Played Yet</span>
                         )}
                       </div>
                     </div>
-                    <div className="text-sm font-semibold text-gray-900 mt-1">
+                    <div className="text-sm font-semibold text-gray-900 dark:text-gray-100 mt-1">
                       Winner: {game.prediction}
                     </div>
                   </div>
@@ -553,12 +553,12 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                 Championship
               </h3>
-              <div className={`p-4 h-48 bg-blue-50 rounded-lg border-2 border-blue-200 ${getOutlineClass('championship', prediction.bracket.championship.team1, prediction.bracket.championship.team2, prediction.bracket.championship.prediction,prediction.bracket.championship.title)}`}>
+              <div className={`p-4 h-48 bg-blue-50 dark:bg-blue-950/40 rounded-lg border-2 border-blue-200 dark:border-blue-900 ${getOutlineClass('championship', prediction.bracket.championship.team1, prediction.bracket.championship.team2, prediction.bracket.championship.prediction,prediction.bracket.championship.title)}`}>
                 <div className='flex items-center justify-between'>
-                  <div className="text-sm text-gray-700 mb-2">
+                  <div className="text-sm text-gray-700 dark:text-gray-300 mb-2">
                     {prediction.bracket.championship.team1} vs{' '}
                     {prediction.bracket.championship.team2}
                   </div>
@@ -568,32 +568,32 @@ export default function PredictionDetailPage({ params }: { params: Promise<{ id:
                     ) : getPickStatus('championship', prediction.bracket.championship.team1, prediction.bracket.championship.team2, prediction.bracket.championship.prediction, prediction.bracket.championship.title) === 'Incorrect' ? (
                       <X size={24} className="text-red-500" />
                     ) : (
-                      <span className="text-gray-500">Not Played Yet</span>
+                      <span className="text-gray-500 dark:text-gray-400">Not Played Yet</span>
                     )}
                   </div>
                 </div>
-                <div className="text-lg font-bold text-gray-900 mb-3">
+                <div className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3">
                   Winner: {prediction.bracket.championship.prediction}
                 </div>
-                <div className="flex justify-between border-t border-blue-200 pt-3">
+                <div className="flex justify-between border-t border-blue-200 dark:border-blue-900 pt-3">
                   <div>
-                    <div className="text-xs text-gray-600 mb-2">
+                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-2">
                       Predicted Final Score:
                     </div>
-                    <div className="text-sm font-semibold text-gray-900">
+                    <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                       {prediction.bracket.championship.prediction}:{' '}
                       {prediction.bracket.championship.predictedScore.team1Score}
                     </div>
-                    <div className="text-sm font-semibold text-gray-900">
+                    <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                       {prediction.bracket.championship.team2 === prediction.bracket.championship.prediction ? prediction.bracket.championship.team1 : prediction.bracket.championship.team2}:{' '}
                       {prediction.bracket.championship.predictedScore.team2Score}
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-600 mb-2">
+                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-2">
                       Actual Final Score: 
                     </div>
-                    <div className="text-sm font-semibold text-gray-900">
+                    <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                       {(() => {
                         const result = findStoredResult(
                           'championship',

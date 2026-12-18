@@ -49,7 +49,7 @@ export function NamePredictionModal({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="py-4">
-          <Label htmlFor="prediction-name" className="text-sm font-medium text-gray-700">
+          <Label htmlFor="prediction-name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
             Prediction Name
           </Label>
           <Input

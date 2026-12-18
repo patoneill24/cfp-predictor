@@ -91,14 +91,14 @@ export function ChampionshipScoreModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-lg bg-white p-6">
+      <div className="w-full max-w-md rounded-lg bg-white dark:bg-gray-900 p-6">
         <h2 className="mb-4 text-2xl font-bold">Predict Final Score</h2>
 
         <div className="mb-6">
-          <p className="mb-2 text-gray-600">
+          <p className="mb-2 text-gray-600 dark:text-gray-400">
             You predicted <span className="font-semibold">{champion.name}</span> to win the championship.
           </p>
-          <p className="text-sm text-gray-500">Enter your predicted final score to complete your bracket.</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Enter your predicted final score to complete your bracket.</p>
         </div>
         <Form {...scoreForm}>
           <form onSubmit={scoreForm.handleSubmit(handleFormSubmit)}>
@@ -107,7 +107,7 @@ export function ChampionshipScoreModal({
               control={scoreForm.control}
               render={({ field }) => (
                 <FormItem className="mb-4">
-                  <FormLabel className="mb-1 block text-sm font-medium text-gray-700">{champion.name} Score</FormLabel>
+                  <FormLabel className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{champion.name} Score</FormLabel>
                   <FormControl>
                     <Input
                       type="text"
@@ -120,7 +120,7 @@ export function ChampionshipScoreModal({
                       onBlur={field.onBlur}
                       name={field.name}
                       ref={field.ref}
-                      className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
+                      className="w-full rounded-lg border border-gray-300 dark:border-gray-700 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
                     />
                   </FormControl>
                   <FormMessage />
@@ -133,7 +133,7 @@ export function ChampionshipScoreModal({
               control={scoreForm.control}
               render={({ field }) => (
                 <FormItem className="mb-6">
-                  <FormLabel className="mb-1 block text-sm font-medium text-gray-700">{opponent.name} Score</FormLabel>
+                  <FormLabel className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{opponent.name} Score</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
@@ -146,7 +146,7 @@ export function ChampionshipScoreModal({
                       onBlur={field.onBlur}
                       name={field.name}
                       ref={field.ref}
-                      className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
+                      className="w-full rounded-lg border border-gray-300 dark:border-gray-700 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
                     />
                   </FormControl>
                   <FormMessage />
@@ -157,7 +157,7 @@ export function ChampionshipScoreModal({
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-lg bg-gray-200 px-4 py-2 text-gray-700 transition-colors hover:bg-gray-300"
+                className="rounded-lg bg-gray-200 dark:bg-gray-700 px-4 py-2 text-gray-700 dark:text-gray-300 transition-colors hover:bg-gray-300 dark:hover:bg-gray-600"
               >
                 Cancel
               </button>

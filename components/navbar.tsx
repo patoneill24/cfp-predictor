@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { UserDropdown } from "./user-dropdown";
+import { ThemeToggle } from "./theme-toggle";
 import {
   Sheet,
   SheetContent,
@@ -83,26 +84,26 @@ export function Navbar({ current }: NavbarProps) {
   };
 
     return(
-      <nav className="bg-white shadow-sm border-b">
+      <nav className="bg-white dark:bg-gray-900 shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Desktop Layout */}
             <div className="hidden md:flex items-center gap-4">
               <div className="flex items-center gap-8">
                 <Trophy className="w-8 h-8 text-yellow-500" />
-                <h1 className="text-2xl font-bold text-gray-900">
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                   Bracket-IQ
                 </h1>
                 <div className="flex gap-6">
                   <Link
                     href={`/dashboard?sport=${sport}`}
-                    className={current === "dashboard" ? "text-blue-600 font-medium hover:text-blue-700" : "text-gray-600 hover:text-gray-900"}
+                    className={current === "dashboard" ? "text-blue-600 dark:text-blue-400 font-medium hover:text-blue-700 dark:hover:text-blue-300" : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"}
                   >
                     My Predictions
                   </Link>
                   <Link
                     href={`/leaderboard?sport=${sport}`}
-                    className={current === "leaderboard" ? "text-blue-600 font-medium hover:text-blue-700" : "text-gray-600 hover:text-gray-900"}
+                    className={current === "leaderboard" ? "text-blue-600 dark:text-blue-400 font-medium hover:text-blue-700 dark:hover:text-blue-300" : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"}
                   >
                     Leaderboard
                   </Link>
@@ -113,20 +114,22 @@ export function Navbar({ current }: NavbarProps) {
             {/* Mobile Logo - Centered */}
             <div className="md:hidden flex-1 flex justify-center items-center gap-2">
               <Trophy className="w-6 h-6 text-yellow-500" />
-              <h1 className="text-xl font-bold text-gray-900">
+              <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                 Bracket-IQ
               </h1>
             </div>
 
             {/* Desktop User Dropdown */}
-            <div className="hidden md:flex items-center gap-4">
+            <div className="hidden md:flex items-center gap-2">
+              <ThemeToggle />
               <UserDropdown email={email} handleLogout={handleLogout} />
             </div>
 
-            {/* Mobile Hamburger Menu */}
-            <div className="md:hidden">
+            {/* Mobile Theme Toggle + Hamburger Menu */}
+            <div className="md:hidden flex items-center">
+              <ThemeToggle />
               <Sheet open={isOpen} onOpenChange={setIsOpen}>
-                <SheetTrigger className="inline-flex items-center justify-center h-10 w-10 rounded-md hover:bg-gray-100 transition-colors">
+                <SheetTrigger className="inline-flex items-center justify-center h-10 w-10 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                   <Menu className="h-6 w-6" />
                   <span className="sr-only">Toggle menu</span>
                 </SheetTrigger>
@@ -141,14 +144,14 @@ export function Navbar({ current }: NavbarProps) {
                     <Link
                       href={`/dashboard?sport=${sport}`}
                       onClick={() => setIsOpen(false)}
-                      className={current === "dashboard" ? "text-blue-600 font-medium text-lg" : "text-gray-600 text-lg hover:text-gray-900"}
+                      className={current === "dashboard" ? "text-blue-600 dark:text-blue-400 font-medium text-lg" : "text-gray-600 dark:text-gray-400 text-lg hover:text-gray-900 dark:hover:text-gray-100"}
                     >
                       My Predictions
                     </Link>
                     <Link
                       href={`/leaderboard?sport=${sport}`}
                       onClick={() => setIsOpen(false)}
-                      className={current === "leaderboard" ? "text-blue-600 font-medium text-lg" : "text-gray-600 text-lg hover:text-gray-900"}
+                      className={current === "leaderboard" ? "text-blue-600 dark:text-blue-400 font-medium text-lg" : "text-gray-600 dark:text-gray-400 text-lg hover:text-gray-900 dark:hover:text-gray-100"}
                     >
                       Leaderboard
                     </Link>
